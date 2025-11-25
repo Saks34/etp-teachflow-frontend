@@ -1,0 +1,615 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@theme {
+  /* === Revolutionary Color Palette === */
+
+  /* Neon Cyber Colors */
+  --color-neon-cyan: oklch(0.85 0.2 195);
+  --color-neon-purple: oklch(0.75 0.25 285);
+  --color-neon-pink: oklch(0.8 0.25 340);
+  --color-neon-blue: oklch(0.7 0.22 240);
+  --color-neon-green: oklch(0.8 0.2 145);
+  --color-neon-orange: oklch(0.8 0.2 45);
+
+  /* Aurora Gradient Colors */
+  --color-aurora-1: oklch(0.85 0.15 280);
+  --color-aurora-2: oklch(0.75 0.2 240);
+  --color-aurora-3: oklch(0.7 0.25 200);
+  --color-aurora-4: oklch(0.8 0.18 320);
+  --color-aurora-5: oklch(0.85 0.12 160);
+
+  /* Deep Space Colors */
+  --color-space-900: oklch(0.12 0.02 265);
+  --color-space-800: oklch(0.18 0.03 265);
+  --color-space-700: oklch(0.25 0.04 265);
+  --color-space-600: oklch(0.35 0.05 265);
+  --color-space-500: oklch(0.45 0.08 265);
+
+  /* Glass Tints */
+  --color-glass-white: oklch(0.98 0 0 / 0.08);
+  --color-glass-blue: oklch(0.7 0.15 240 / 0.12);
+  --color-glass-purple: oklch(0.7 0.15 285 / 0.12);
+
+  /* Premium Typography */
+  --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+  /* Advanced Shadows */
+  --shadow-glow-sm: 0 0 20px -5px oklch(0.7 0.25 285 / 0.4);
+  --shadow-glow-md: 0 0 40px -5px oklch(0.7 0.25 285 / 0.5);
+  --shadow-glow-lg: 0 0 60px -5px oklch(0.7 0.25 285 / 0.6);
+  --shadow-neon: 0 0 20px oklch(0.85 0.2 195 / 0.6), 0 0 40px oklch(0.85 0.2 195 / 0.3);
+
+  /* Fluid Spacing Scale */
+  --space-3xs: clamp(0.25rem, 0.23rem + 0.11vw, 0.31rem);
+  --space-2xs: clamp(0.5rem, 0.46rem + 0.22vw, 0.63rem);
+  --space-xs: clamp(0.75rem, 0.68rem + 0.33vw, 0.94rem);
+  --space-sm: clamp(1rem, 0.91rem + 0.43vw, 1.25rem);
+  --space-md: clamp(1.5rem, 1.37rem + 0.65vw, 1.88rem);
+  --space-lg: clamp(2rem, 1.83rem + 0.87vw, 2.5rem);
+  --space-xl: clamp(3rem, 2.74rem + 1.3vw, 3.75rem);
+  --space-2xl: clamp(4rem, 3.65rem + 1.74vw, 5rem);
+  --space-3xl: clamp(6rem, 5.48rem + 2.61vw, 7.5rem);
+}
+
+/* === Global Resets & Base Styles === */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  font-family: var(--font-primary);
+  line-height: 1.6;
+  font-weight: 400;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+
+  /* Smooth scrolling */
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: var(--color-space-900);
+  color: oklch(0.95 0 0);
+}
+
+/* === Custom Utility Classes === */
+
+@layer utilities {
+
+  /* Glass Morphism Variants */
+  .glass-ultra {
+    background: linear-gradient(135deg,
+        oklch(1 0 0 / 0.12) 0%,
+        oklch(1 0 0 / 0.06) 100%);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid oklch(1 0 0 / 0.18);
+    box-shadow:
+      0 8px 32px oklch(0 0 0 / 0.2),
+      inset 0 1px 0 oklch(1 0 0 / 0.1),
+      inset 0 -1px 0 oklch(0 0 0 / 0.1);
+  }
+
+  .glass-card {
+    background: linear-gradient(135deg,
+        oklch(1 0 0 / 0.1) 0%,
+        oklch(1 0 0 / 0.05) 100%);
+    backdrop-filter: blur(20px) saturate(150%);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
+    border: 1px solid oklch(1 0 0 / 0.15);
+    box-shadow:
+      0 4px 24px oklch(0 0 0 / 0.15),
+      inset 0 1px 0 oklch(1 0 0 / 0.08);
+  }
+
+  .glass-subtle {
+    background: oklch(1 0 0 / 0.06);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid oklch(1 0 0 / 0.1);
+  }
+
+  /* Neumorphic Elements */
+  .neu-flat {
+    background: linear-gradient(145deg, oklch(0.2 0.02 265), oklch(0.16 0.02 265));
+    box-shadow:
+      8px 8px 16px oklch(0.1 0.02 265),
+      -8px -8px 16px oklch(0.24 0.02 265);
+  }
+
+  .neu-pressed {
+    background: linear-gradient(145deg, oklch(0.16 0.02 265), oklch(0.2 0.02 265));
+    box-shadow:
+      inset 4px 4px 8px oklch(0.1 0.02 265),
+      inset -4px -4px 8px oklch(0.24 0.02 265);
+  }
+
+  /* Gradient Backgrounds */
+  .bg-aurora {
+    background:
+      radial-gradient(circle at 20% 30%, var(--color-aurora-1) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, var(--color-aurora-2) 0%, transparent 50%),
+      radial-gradient(circle at 40% 70%, var(--color-aurora-3) 0%, transparent 50%),
+      radial-gradient(circle at 90% 80%, var(--color-aurora-4) 0%, transparent 50%),
+      radial-gradient(circle at 10% 90%, var(--color-aurora-5) 0%, transparent 50%),
+      linear-gradient(180deg, var(--color-space-900) 0%, var(--color-space-800) 100%);
+    background-size: 100% 100%;
+    animation: aurora-shift 20s ease-in-out infinite;
+  }
+
+  .bg-cyber-grid {
+    background-image:
+      linear-gradient(oklch(0.7 0.2 195 / 0.1) 1px, transparent 1px),
+      linear-gradient(90deg, oklch(0.7 0.2 195 / 0.1) 1px, transparent 1px);
+    background-size: 50px 50px;
+    background-position: 0 0, 0 0;
+    animation: grid-flow 20s linear infinite;
+  }
+
+  .bg-stars {
+    background-image:
+      radial-gradient(2px 2px at 20% 30%, oklch(0.95 0 0), transparent),
+      radial-gradient(2px 2px at 60% 70%, oklch(0.9 0 0), transparent),
+      radial-gradient(1px 1px at 50% 50%, oklch(0.85 0 0), transparent),
+      radial-gradient(1px 1px at 80% 10%, oklch(0.95 0 0), transparent),
+      radial-gradient(2px 2px at 90% 60%, oklch(0.9 0 0), transparent),
+      radial-gradient(1px 1px at 33% 80%, oklch(0.85 0 0), transparent),
+      radial-gradient(1px 1px at 15% 60%, oklch(0.95 0 0), transparent);
+    background-size: 200% 200%;
+    background-position: 0 0;
+    animation: stars-twinkle 40s ease-in-out infinite;
+  }
+
+  /* Gradient Text */
+  .text-gradient-cyber {
+    background: linear-gradient(135deg, var(--color-neon-cyan), var(--color-neon-purple));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradient-shift 3s ease infinite;
+  }
+
+  .text-gradient-aurora {
+    background: linear-gradient(90deg,
+        var(--color-aurora-1),
+        var(--color-aurora-2),
+        var(--color-aurora-3),
+        var(--color-aurora-4));
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradient-flow 4s linear infinite;
+  }
+
+  .text-glow {
+    text-shadow:
+      0 0 10px currentColor,
+      0 0 20px currentColor,
+      0 0 30px currentColor;
+  }
+
+  /* Interactive Elements */
+  .btn-neon {
+    position: relative;
+    padding: 1rem 2rem;
+    background: linear-gradient(135deg, var(--color-neon-cyan), var(--color-neon-purple));
+    border: none;
+    border-radius: 0.75rem;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow:
+      0 4px 20px oklch(0.7 0.25 285 / 0.4),
+      inset 0 1px 0 oklch(1 0 0 / 0.2);
+  }
+
+  .btn-neon::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, oklch(1 0 0 / 0.3), transparent);
+    transition: left 0.5s;
+  }
+
+  .btn-neon:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow:
+      0 8px 30px oklch(0.7 0.25 285 / 0.6),
+      inset 0 1px 0 oklch(1 0 0 / 0.3);
+  }
+
+  .btn-neon:hover::before {
+    left: 100%;
+  }
+
+  .btn-neon:active {
+    transform: translateY(0) scale(0.98);
+  }
+
+  .btn-glass {
+    background: linear-gradient(135deg,
+        oklch(1 0 0 / 0.15) 0%,
+        oklch(1 0 0 / 0.08) 100%);
+    backdrop-filter: blur(16px);
+    border: 1px solid oklch(1 0 0 / 0.2);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .btn-glass:hover {
+    background: linear-gradient(135deg,
+        oklch(1 0 0 / 0.22) 0%,
+        oklch(1 0 0 / 0.12) 100%);
+    border-color: oklch(1 0 0 / 0.3);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px oklch(0 0 0 / 0.3);
+  }
+
+  /* Card Hover Effects */
+  .card-hover {
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .card-hover:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow:
+      0 20px 40px oklch(0 0 0 / 0.3),
+      0 0 0 1px oklch(1 0 0 / 0.1),
+      inset 0 1px 0 oklch(1 0 0 / 0.15);
+  }
+
+  .card-3d {
+    transform-style: preserve-3d;
+    transition: transform 0.3s ease;
+  }
+
+  .card-3d:hover {
+    transform: perspective(1000px) rotateX(5deg) rotateY(5deg);
+  }
+
+  /* Particle Effect */
+  .particle-bg::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background:
+      radial-gradient(circle, var(--color-neon-cyan) 1px, transparent 1px),
+      radial-gradient(circle, var(--color-neon-purple) 1px, transparent 1px);
+    background-size: 50px 50px, 80px 80px;
+    background-position: 0 0, 40px 40px;
+    opacity: 0.1;
+    animation: particle-float 30s linear infinite;
+  }
+
+  /* Glow Effects */
+  .glow-cyan {
+    box-shadow: 0 0 20px var(--color-neon-cyan), 0 0 40px var(--color-neon-cyan);
+  }
+
+  .glow-purple {
+    box-shadow: 0 0 20px var(--color-neon-purple), 0 0 40px var(--color-neon-purple);
+  }
+
+  .glow-hover {
+    transition: box-shadow 0.3s ease;
+  }
+
+  .glow-hover:hover {
+    box-shadow:
+      0 0 30px currentColor,
+      0 0 60px currentColor,
+      0 0 90px currentColor;
+  }
+
+  /* Ripple Effect */
+  .ripple {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ripple::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: oklch(1 0 0 / 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+  }
+
+  .ripple:active::after {
+    width: 300px;
+    height: 300px;
+  }
+
+  /* Loading Skeleton */
+  .skeleton {
+    background: linear-gradient(90deg,
+        oklch(0.2 0.02 265) 0%,
+        oklch(0.25 0.02 265) 50%,
+        oklch(0.2 0.02 265) 100%);
+    background-size: 200% 100%;
+    animation: skeleton-loading 1.5s ease-in-out infinite;
+  }
+
+  /* Scroll Indicators */
+  .scroll-indicator {
+    position: relative;
+  }
+
+  .scroll-indicator::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--color-neon-cyan), var(--color-neon-purple));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+
+  .scroll-indicator:hover::after {
+    transform: scaleX(1);
+  }
+}
+
+/* === Animations === */
+
+@keyframes aurora-shift {
+
+  0%,
+  100% {
+    background-position: 0% 0%;
+  }
+
+  50% {
+    background-position: 100% 100%;
+  }
+}
+
+@keyframes grid-flow {
+  0% {
+    background-position: 0 0, 0 0;
+  }
+
+  100% {
+    background-position: 50px 50px, 50px 50px;
+  }
+}
+
+@keyframes stars-twinkle {
+
+  0%,
+  100% {
+    opacity: 1;
+    background-position: 0 0;
+  }
+
+  50% {
+    opacity: 0.5;
+    background-position: 100% 100%;
+  }
+}
+
+@keyframes gradient-shift {
+
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes gradient-flow {
+  0% {
+    background-position: 0% center;
+  }
+
+  100% {
+    background-position: 200% center;
+  }
+}
+
+@keyframes particle-float {
+  0% {
+    transform: translateY(0) translateX(0);
+  }
+
+  100% {
+    transform: translateY(-100%) translateX(50%);
+  }
+}
+
+@keyframes skeleton-loading {
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes glow-pulse {
+
+  0%,
+  100% {
+    opacity: 1;
+    filter: brightness(1);
+  }
+
+  50% {
+    opacity: 0.8;
+    filter: brightness(1.2);
+  }
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes rotate-glow {
+  0% {
+    filter: hue-rotate(0deg);
+  }
+
+  100% {
+    filter: hue-rotate(360deg);
+  }
+}
+
+/* === Responsive Typography === */
+
+.text-display {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.text-heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.text-body-lg {
+  font-size: clamp(1.125rem, 1.5vw, 1.25rem);
+  line-height: 1.6;
+}
+
+/* === Accessibility === */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* === Focus Styles === */
+
+:focus-visible {
+  outline: 2px solid var(--color-neon-cyan);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--color-neon-cyan);
+  outline-offset: 2px;
+}
+
+/* === Selection === */
+
+::selection {
+  background: var(--color-neon-cyan);
+  color: var(--color-space-900);
+}
+
+::-moz-selection {
+  background: var(--color-neon-cyan);
+  color: var(--color-space-900);
+}
+
+/* === Scrollbar === */
+
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-space-800);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--color-neon-cyan), var(--color-neon-purple));
+  border-radius: 6px;
+  border: 2px solid var(--color-space-800);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--color-neon-purple), var(--color-neon-pink));
+}
